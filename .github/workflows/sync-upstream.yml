@@ -7,8 +7,9 @@ name: Sync upstream
 
 on:
   schedule:
-    # 每天 20:00 UTC = 北京时间 04:00
-    - cron: '0 20 * * *'
+    # 每 6 小时一次：00:17 / 06:17 / 12:17 / 18:17 UTC = 北京时间 08:17 / 14:17 / 20:17 / 02:17
+    # 注意：避开整点（GitHub 在整点负载最高，计划任务会被延迟甚至丢弃）
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 concurrency:
